@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="ja" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FOOTBALL HUB - 海外サッカー日程・結果</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
+          },
+          colors: {
+            pitch: {
+              950: '#070b14',
+              900: '#0d1322',
+              800: '#162036',
+              700: '#212f4d',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-pitch-950 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500 selection:text-white">
+
+  <div class="bg-emerald-950/70 border-b border-emerald-500/20 px-4 py-1.5 flex items-center justify-between gap-2 text-center">
+    <p id="dataSourceStatusText" class="text-[11px] sm:text-xs text-emerald-300 font-medium tracking-wide truncate">
+      ※サンプルデータ表示中（./data.json または「API設定」から最新データを反映できます）
+    </p>
+    <button id="openApiModalBtn" type="button" class="shrink-0 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/40 text-[11px] font-bold px-2.5 py-0.5 rounded-full transition">
+      🔑 API設定
+    </button>
+  </div>
+
+  <header class="sticky top-0 z-30 bg-pitch-900/90 backdrop-blur-md border-b border-slate-800/80">
+    <div class="max-w-3xl mx-auto px-4 pt-3 pb-0">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+            <svg class="w-5 h-5 text-pitch-950" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 3.3l2.8 2.03-1.07 3.29h-3.46L10.2 7.33 13 5.3zM7.1 8.5l2.43 1.76-.93 2.86H5.6l-.93-2.86L7.1 8.5zm.65 8.2l-1.5-2.06 1.85-1.35h2.8l.93 2.86-2.38 1.73-1.7-1.18zm8.5 0l-1.7 1.18-2.38-1.73.93-2.86h2.8l1.85 1.35-1.5 2.06zm1.08-3.58h-3l-.93-2.86 2.43-1.76 2.43 1.76-.93 2.86z"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-none">
+              FOOTBALL <span class="text-emerald-400">HUB</span>
+            </h1>
+            <p class="text-[10px] text-slate-400 mt-0.5">プレミア・ラ・リーガ & CL 日程・結果</p>
+          </div>
+        </div>
+
+        <button id="openFavModalBtn" type="button" class="flex items-center gap-1.5 bg-pitch-800 hover:bg-pitch-700 active:scale-95 transition text-xs font-bold text-slate-200 px-3 py-2 rounded-xl border border-slate-700/80 shadow-sm">
+          <span class="text-amber-400 text-sm">★</span>
+          <span>推し設定</span>
+          <span id="favCountBadge" class="bg-emerald-500/20 text-emerald-300 text-[11px] px-1.5 py-0.2 rounded-full">1</span>
+        </button>
+      </div>
+
+      <nav class="grid grid-cols-2 gap-1" aria-label="メインメニュー">
+        <button id="tabMyTeam" type="button" class="relative py-3 text-sm font-bold text-emerald-400 transition flex items-center justify-center gap-2 border-b-2 border-emerald-400">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+          </svg>
+          <span>推しチーム</span>
+        </button>
+        <button id="tabLeagues" type="button" class="relative py-3 text-sm font-bold text-slate-400 hover:text-slate-200 transition flex items-center justify-center gap-2 border-b-2 border-transparent">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+          </svg>
+          <span>リーグ別一覧</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-5 pb-20">
+    <section id="viewMyTeam" class="space-y-6">
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div id="activeFavPills" class="flex items-center gap-2 flex-wrap"></div>
+        <button id="inlineAddFavBtn" type="button" class="text-xs font-semibold text-emerald-400 hover:text-emerald-300 flex items-center gap-1 py-1 px-2 rounded-lg hover:bg-emerald-500/10 transition">
+          <span>＋ チーム追加・変更</span>
+        </button>
+      </div>
+      <div id="nextMatchHeroContainer"></div>
+      <div>
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-sm font-bold text-slate-300 flex items-center gap-2">
+            <span class="w-1.5 h-4 bg-emerald-400 rounded-full"></span>
+            推しチームの全日程・結果（リーグ＆CL横断）
+          </h2>
+          <span class="text-[11px] text-slate-400">日本時間 (JST)</span>
+        </div>
+        <div id="myTeamMatchesList" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <section id="viewLeagues" class="hidden space-y-4">
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="leagueSelector"></div>
+
+      <div class="grid grid-cols-2 gap-1.5 bg-pitch-900 p-1.5 rounded-xl border border-slate-800">
+        <button type="button" id="subTabMatches" onclick="switchLeagueSubTab('MATCHES')"
+          class="py-2 text-xs font-extrabold rounded-lg bg-slate-800 text-emerald-400 shadow-sm border border-slate-700/80 transition flex items-center justify-center gap-1.5">
+          <span>📅</span>
+          <span>日程・結果</span>
+        </button>
+        <button type="button" id="subTabStandings" onclick="switchLeagueSubTab('STANDINGS')"
+          class="py-2 text-xs font-extrabold rounded-lg text-slate-400 hover:text-white transition flex items-center justify-center gap-1.5">
+          <span>🏆</span>
+          <span>順位表</span>
+        </button>
+      </div>
+
+      <div id="leagueMatchesContainer" class="space-y-4">
+        <div class="flex items-center justify-between bg-pitch-900/70 p-1 rounded-xl border border-slate-800/80">
+          <div class="grid grid-cols-3 gap-1 w-full" id="statusFilterGroup">
+            <button type="button" data-filter="ALL" class="filter-btn py-1.5 text-xs font-bold rounded-lg bg-emerald-500 text-pitch-950 shadow transition">
+              すべて
+            </button>
+            <button type="button" data-filter="SCHEDULED" class="filter-btn py-1.5 text-xs font-bold rounded-lg text-slate-400 hover:text-white transition">
+              今後の日程
+            </button>
+            <button type="button" data-filter="FINISHED" class="filter-btn py-1.5 text-xs font-bold rounded-lg text-slate-400 hover:text-white transition">
+              試合結果
+            </button>
+          </div>
+        </div>
+        <div id="leagueMatchesList" class="space-y-3"></div>
+      </div>
+
+      <div id="leagueStandingsContainer" class="hidden space-y-3">
+        <div id="standingsTableWrapper" class="bg-pitch-900 border border-slate-800 rounded-2xl overflow-hidden shadow-sm"></div>
+        <div id="standingsLegend" class="flex flex-wrap items-center gap-4 px-2 text-[11px] text-slate-400"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="matchDetailModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-4">
+    <div class="bg-pitch-900 border border-slate-700/80 w-full max-w-md rounded-t-2xl sm:rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
+      <div class="px-5 py-3.5 border-b border-slate-800 flex items-center justify-between bg-pitch-950/60">
+        <div id="detailModalHeaderMeta" class="flex items-center gap-2"></div>
+        <button id="closeMatchDetailBtn" type="button" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-slate-800 transition">✕</button>
+      </div>
+      <div id="matchDetailBody" class="p-5 overflow-y-auto space-y-5"></div>
+    </div>
+  </div>
+
+  <div id="favModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-0 sm:p-4">
+    <div class="bg-pitch-900 border border-slate-700/80 w-full max-w-md rounded-t-2xl sm:rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+      <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-extrabold text-white">推しチーム設定</h3>
+          <p class="text-xs text-slate-400 mt-0.5">複数選択すると専用画面にまとめて表示されます</p>
+        </div>
+        <button id="closeFavModalBtn" type="button" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-slate-800">✕</button>
+      </div>
+      <div id="modalTeamList" class="p-4 overflow-y-auto space-y-2 flex-1"></div>
+      <div class="p-4 border-t border-slate-800 bg-pitch-950/60">
+        <button id="saveFavModalBtn" type="button" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-pitch-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20 transition">
+          完了する
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="apiModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-4">
+    <div class="bg-pitch-900 border border-slate-700/80 w-full max-w-md rounded-t-2xl sm:rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-extrabold text-white">🔑 データ読込・最新JSON取込</h3>
+          <p class="text-xs text-slate-400 mt-0.5">./data.json の再読込やJSON貼り付けで更新できます</p>
+        </div>
+        <button id="closeApiModalBtn" type="button" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-slate-800">✕</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-5 text-xs">
+        <div class="space-y-2.5">
+          <p class="font-extrabold text-emerald-400">① 自動生成ファイル（./data.json）を読み込む</p>
+          <p class="text-[11px] text-slate-400 leading-relaxed">
+            GitHub Actions などで生成された <code class="text-slate-200">./data.json</code> を読み込みます。
+          </p>
+          <div class="flex items-center gap-2 pt-0.5">
+            <button id="reloadDataJsonBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-pitch-950 font-extrabold text-xs shadow-lg shadow-emerald-500/20 transition">
+              ./data.json を再読込
+            </button>
+            <button id="resetSampleDataBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-pitch-800 hover:bg-pitch-700 text-slate-300 font-bold text-xs border border-slate-700 transition">
+              サンプルに戻す
+            </button>
+          </div>
+        </div>
+
+        <div class="border-t border-slate-800 pt-4 space-y-2.5">
+          <p class="font-extrabold text-cyan-400">② 最新JSONデータを貼り付けて反映</p>
+          <textarea id="manualJsonInput" rows="5" placeholder='{"matches": [...], "standings": {"PL": [...]}}'
+            class="w-full bg-pitch-950 border border-slate-700 focus:border-cyan-400 rounded-xl p-3 text-[11px] text-slate-100 placeholder-slate-600 font-mono outline-none transition"></textarea>
+          <button id="applyManualJsonBtn" type="button" class="w-full py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-pitch-950 font-extrabold text-xs shadow-lg shadow-cyan-500/20 transition">
+            貼り付けたJSONを画面に反映する
+          </button>
+        </div>
+
+        <div id="apiStatusLog" class="hidden bg-pitch-950 border border-slate-800 rounded-xl p-3 text-[11px] text-slate-300 whitespace-pre-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-300">
+    <div id="toastMessage" class="bg-slate-800 border border-slate-600 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl">
+      通知メッセージ
+    </div>
+  </div>
+
+  <script>
+    const LEAGUES = [
+      { id: 'PL', name: 'プレミアリーグ', short: 'プレミア', badgeColor: 'bg-purple-600' },
+      { id: 'PD', name: 'ラ・リーガ', short: 'ラ・リーガ', badgeColor: 'bg-orange-600' },
+      { id: 'CL', name: 'UEFAチャンピオンズリーグ', short: 'CL', badgeColor: 'bg-blue-600' }
+    ];
+
+    const TEAMS = {
+      LIV: { id: 'LIV', name: 'リヴァプール', short: 'LIV', league: 'PL', bg: '#C8102E', text: '#FFFFFF' },
+      ARS: { id: 'ARS', name: 'アーセナル', short: 'ARS', league: 'PL', bg: '#EF0107', text: '#FFFFFF' },
+      MCI: { id: 'MCI', name: 'マンチェスター・C', short: 'MCI', league: 'PL', bg: '#6CABDD', text: '#0F172A' },
+      CHE: { id: 'CHE', name: 'チェルシー', short: 'CHE', league: 'PL', bg: '#034694', text: '#FFFFFF' },
+      BHA: { id: 'BHA', name: 'ブライトン', short: 'BHA', league: 'PL', bg: '#0057B8', text: '#FFFFFF' },
+      AVL: { id: 'AVL', name: 'アストン・ヴィラ', short: 'AVL', league: 'PL', bg: '#670E36', text: '#95BFE5' },
+      SOU: { id: 'SOU', name: 'サウサンプトン', short: 'SOU', league: 'PL', bg: '#D71920', text: '#FFFFFF' },
+      RMA: { id: 'RMA', name: 'レアル・マドリード', short: 'RMA', league: 'PD', bg: '#F8FAFC', text: '#0F172A' },
+      BAR: { id: 'BAR', name: 'バルセロナ', short: 'BAR', league: 'PD', bg: '#A50044', text: '#FFFFFF' },
+      ATM: { id: 'ATM', name: 'アトレティコ', short: 'ATM', league: 'PD', bg: '#CB3524', text: '#FFFFFF' },
+      RSO: { id: 'RSO', name: 'レアル・ソシエダ', short: 'RSO', league: 'PD', bg: '#0067B1', text: '#FFFFFF' },
+      INT: { id: 'INT', name: 'インテル', short: 'INT', league: 'CL', bg: '#010E80', text: '#FFFFFF' },
+      BAY: { id: 'BAY', name: 'バイエルン', short: 'BAY', league: 'CL', bg: '#DC052D', text: '#FFFFFF' },
+      PSG: { id: 'PSG', name: 'パリ・サンジェルマン', short: 'PSG', league: 'CL', bg: '#004170', text: '#FFFFFF' }
+    };
+
+    const MATCHES = [
+      {
+        id: 'm1', leagueId: 'PL', matchday: '第16節',
+        dateJST: '12/13(日) 00:00', sortOrder: 202612130000,
+        status: 'SCHEDULED', homeId: 'LIV', awayId: 'BHA',
+        homeScore: null, awayScore: null,
+        venue: 'アンフィールド（リヴァプール）',
+        highlightNote: 'アンフィールド開催・注目の一戦',
+        goals: []
+      },
+      {
+        id: 'm2', leagueId: 'CL', matchday: 'リーグフェーズ 第6節',
+        dateJST: '12/10(木) 05:00', sortOrder: 202612100500,
+        status: 'FINISHED', homeId: 'INT', awayId: 'LIV',
+        homeScore: 1, awayScore: 2,
+        venue: 'サン・シーロ（ミラノ）',
+        highlightNote: 'アウェイで劇的逆転勝利！',
+        goals: [
+          { side: 'HOME', player: 'ラウタロ・マルティネス', minute: "28'", assist: 'バレッラ' },
+          { side: 'AWAY', player: 'モハメド・サラー', minute: "64'", assist: 'マク・アリスター' },
+          { side: 'AWAY', player: 'ドミニク・ソボスライ', minute: "86'", assist: 'ルイス・ディアス' }
+        ],
+        cards: [],
+        stats: null
+      }
+    ];
+
+    const STANDINGS = {
+      PL: [
+        { rank: 1, teamId: 'LIV', played: 15, won: 11, drawn: 3, lost: 1, gd: '+20', points: 36, zone: 'CL' },
+        { rank: 2, teamId: 'CHE', played: 15, won: 9, drawn: 4, lost: 2, gd: '+17', points: 31, zone: 'CL' },
+        { rank: 3, teamId: 'ARS', played: 15, won: 8, drawn: 5, lost: 2, gd: '+14', points: 29, zone: 'CL' },
+        { rank: 4, teamId: 'MCI', played: 15, won: 8, drawn: 3, lost: 4, gd: '+7',  points: 27, zone: 'CL' }
+      ],
+      PD: [
+        { rank: 1, teamId: 'BAR', played: 16, won: 12, drawn: 2, lost: 2, gd: '+30', points: 38, zone: 'CL' },
+        { rank: 2, teamId: 'RMA', played: 15, won: 11, drawn: 3, lost: 1, gd: '+20', points: 36, zone: 'CL' }
+      ],
+      CL: [
+        { rank: 1, teamId: 'LIV', played: 6, won: 6, drawn: 0, lost: 0, gd: '+12', points: 18, zone: 'CL_TOP8' },
+        { rank: 2, teamId: 'BAR', played: 6, won: 5, drawn: 0, lost: 1, gd: '+14', points: 15, zone: 'CL_TOP8' }
+      ]
+    };
+
+    let state = {
+      activeTab: 'MY_TEAM',
+      favoriteTeamIds: ['LIV'],
+      selectedLeagueId: 'PL',
+      leagueSubTab: 'MATCHES',
+      statusFilter: 'ALL',
+      isLiveMode: false,
+      liveMatches: [],
+      liveStandings: {}
+    };
+
+    const STORAGE_KEYS = {
+      FAVS: 'football_hub_favs_v1',
+      CUSTOM: 'football_hub_custom_data_v1'
+    };
+
+    function getActiveMatches() {
+      return state.isLiveMode ? state.liveMatches : MATCHES;
+    }
+
+    function getActiveStandings(leagueId) {
+      if (state.isLiveMode && state.liveStandings[leagueId]) {
+        return state.liveStandings[leagueId];
+      }
+      return STANDINGS[leagueId] || [];
+    }
+
+    function getLeagueInfo(leagueId) {
+      return LEAGUES.find(l => l.id === leagueId) || { name: leagueId, short: leagueId, badgeColor: 'bg-slate-600' };
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMessage');
+      toastMsg.textContent = msg;
+      toast.classList.remove('opacity-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    function applyParsedPayload(parsed, sourceLabel) {
+      const nextMatches = Array.isArray(parsed.matches) ? parsed.matches.map((m, idx) => {
+        const leagueId = ['PL', 'PD', 'CL'].includes(m.leagueId) ? m.leagueId : 'PL';
+        const homeId = TEAMS[m.homeId] ? m.homeId : 'LIV';
+        const awayId = TEAMS[m.awayId] ? m.awayId : 'ARS';
+        return {
+          id: m.id || `data_${idx}`,
+          leagueId,
+          matchday: m.matchday || leagueId,
+          dateJST: m.dateJST || '日時未定',
+          sortOrder: Number(m.sortOrder) || (202600000000 + idx),
+          status: m.status === 'FINISHED' ? 'FINISHED' : 'SCHEDULED',
+          homeId,
+          awayId,
+          homeScore: m.status === 'FINISHED' ? (m.homeScore ?? 0) : null,
+          awayScore: m.status === 'FINISHED' ? (m.awayScore ?? 0) : null,
+          venue: m.venue || 'スタジアム情報なし',
+          goals: Array.isArray(m.goals) ? m.goals : [],
+          cards: Array.isArray(m.cards) ? m.cards : [],
+          stats: m.stats || null
+        };
+      }) : [];
+
+      const nextStandings = {};
+      if (parsed.standings && typeof parsed.standings === 'object') {
+        ['PL', 'PD', 'CL'].forEach(lid => {
+          if (Array.isArray(parsed.standings[lid])) {
+            nextStandings[lid] = parsed.standings[lid].map((r, rIdx) => ({
+              rank: r.rank ?? (rIdx + 1),
+              teamId: TEAMS[r.teamId] ? r.teamId : 'LIV',
+              played: r.played ?? 0,
+              won: r.won ?? 0,
+              drawn: r.drawn ?? 0,
+              lost: r.lost ?? 0,
+              gd: String(r.gd ?? '0'),
+              points: r.points ?? 0,
+              zone: r.zone || null
+            }));
+          }
+        });
+      }
+
+      if (nextMatches.length === 0 && Object.keys(nextStandings).length === 0) {
+        throw new Error('matches または standings のデータが見つかりませんでした');
+      }
+
+      state.liveMatches = nextMatches.length > 0 ? nextMatches : MATCHES;
+      state.liveStandings = nextStandings;
+      state.isLiveMode = true;
+
+      const statusEl = document.getElementById('dataSourceStatusText');
+      if (statusEl) {
+        statusEl.textContent = `🟢 ${sourceLabel}（${state.liveMatches.length}試合を反映）`;
+      }
+      renderAll();
+    }
+
+    async function loadExternalDataJson(notifyOnSuccess = false) {
+      const statusLog = document.getElementById('apiStatusLog');
+      try {
+        const res = await fetch(`./data.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        applyParsedPayload(json, 'data.json 自動読込中');
+        if (statusLog) {
+          statusLog.classList.remove('hidden');
+          statusLog.textContent = `./data.json を読み込みました（試合数: ${state.liveMatches.length}件）`;
+        }
+        if (notifyOnSuccess) showToast('./data.json を読み込みました！');
+      } catch (err) {
+        if (notifyOnSuccess && statusLog) {
+          statusLog.classList.remove('hidden');
+          statusLog.textContent = `./data.json の読み込みに失敗しました: ${err.message}`;
+          showToast('./data.json が見つかりません');
+        }
+      }
+    }
+
+    function applyManualJsonData() {
+      const statusLog = document.getElementById('apiStatusLog');
+      const rawText = (document.getElementById('manualJsonInput')?.value || '').trim();
+      if (!rawText) {
+        showToast('JSONデータを貼り付けてください');
+        return;
+      }
+      try {
+        const cleaned = rawText
+          .replace(/^```json\s*/i, '')
+          .replace(/^```\s*/i, '')
+          .replace(/```\s*$/i, '')
+          .replace(/\\\[/g, '[')
+          .replace(/\\\]/g, ']')
+          .trim();
+        const parsed = JSON.parse(cleaned);
+        applyParsedPayload(parsed, 'JSONデータ表示中');
+        try {
+          localStorage.setItem(STORAGE_KEYS.CUSTOM, JSON.stringify({
+            matches: state.liveMatches,
+            standings: state.liveStandings
+          }));
+        } catch (e) {}
+        if (statusLog) {
+          statusLog.classList.remove('hidden');
+          statusLog.textContent = `JSONの反映が完了しました！（試合数: ${state.liveMatches.length}件）`;
+        }
+        showToast('最新JSONデータを反映しました！');
+      } catch (err) {
+        if (statusLog) {
+          statusLog.classList.remove('hidden');
+          statusLog.textContent = `JSONの読み込みに失敗しました: ${err.message}`;
+        }
+        showToast('JSON形式を確認してください');
+      }
+    }
+
+    function resetToSampleData() {
+      state.isLiveMode = false;
+      state.liveMatches = [];
+      state.liveStandings = {};
+      try {
+        localStorage.removeItem(STORAGE_KEYS.CUSTOM);
+      } catch (e) {}
+      document.getElementById('dataSourceStatusText').textContent =
+        '※サンプルデータ表示中（./data.json または「API設定」から最新データを反映できます）';
+      const statusLog = document.getElementById('apiStatusLog');
+      if (statusLog) {
+        statusLog.classList.add('hidden');
+        statusLog.textContent = '';
+      }
+      renderAll();
+      showToast('サンプルデータ表示に戻しました');
+    }
+
+    function toggleFavoriteTeam(teamId) {
+      const team = TEAMS[teamId];
+      if (!team) return;
+      const exists = state.favoriteTeamIds.includes(teamId);
+      if (exists) {
+        state.favoriteTeamIds = state.favoriteTeamIds.filter(id => id !== teamId);
+        showToast(`${team.name} を推しから解除しました`);
+      } else {
+        state.favoriteTeamIds.push(teamId);
+        showToast(`${team.name} を推しに追加しました！`);
+      }
+      renderAll();
+    }
+
+    function renderTeamBadge(teamId, size = 'md') {
+      const team = TEAMS[teamId];
+      if (!team) return '';
+      const sizeClasses = size === 'lg'
+        ? 'w-12 h-12 text-sm font-black rounded-2xl'
+        : 'w-8 h-8 text-[11px] font-extrabold rounded-xl';
+      return `
+        <div class="${sizeClasses} flex items-center justify-center shadow-inner shrink-0 border border-white/15 tracking-tighter"
+             style="background-color: ${team.bg}; color: ${team.text};">
+          ${team.short}
+        </div>
+      `;
+    }
+
+    function renderMyTeamView() {
+      const activeFavPills = document.getElementById('activeFavPills');
+      const nextMatchHeroContainer = document.getElementById('nextMatchHeroContainer');
+      const myTeamMatchesList = document.getElementById('myTeamMatchesList');
+      if (!activeFavPills || !nextMatchHeroContainer || !myTeamMatchesList) return;
+
+      if (state.favoriteTeamIds.length === 0) {
+        activeFavPills.innerHTML = `<span class="text-xs text-slate-400">推しチームが未選択です</span>`;
+        nextMatchHeroContainer.innerHTML = `
+          <div class="bg-pitch-900 border border-dashed border-slate-700 rounded-2xl p-6 text-center space-y-3">
+            <p class="text-sm font-bold text-slate-300">まだ推しチームが登録されていません</p>
+            <button type="button" onclick="openFavModal()" class="inline-flex items-center gap-1.5 bg-emerald-500 text-pitch-950 font-bold text-xs px-4 py-2.5 rounded-xl">
+              <span>★ 推しチームを選ぶ</span>
+            </button>
+          </div>
+        `;
+        myTeamMatchesList.innerHTML = '';
+        return;
+      }
+
+      activeFavPills.innerHTML = state.favoriteTeamIds.map(id => {
+        const t = TEAMS[id];
+        if (!t) return '';
+        return `
+          <span class="inline-flex items-center gap-1.5 bg-pitch-800 border border-emerald-500/40 text-white text-xs font-bold pl-2 pr-2.5 py-1 rounded-full shadow-sm">
+            <span class="w-2.5 h-2.5 rounded-full" style="background-color:${t.bg}"></span>
+            <span>${t.name}</span>
+          </span>
+        `;
+      }).join('');
+
+      const favMatches = getActiveMatches()
+        .filter(m => state.favoriteTeamIds.includes(m.homeId) || state.favoriteTeamIds.includes(m.awayId))
+        .sort((a, b) => a.sortOrder - b.sortOrder);
+
+      const nextMatch = favMatches.find(m => m.status === 'SCHEDULED');
+      if (nextMatch) {
+        const league = getLeagueInfo(nextMatch.leagueId);
+        const home = TEAMS[nextMatch.homeId];
+        const away = TEAMS[nextMatch.awayId];
+        nextMatchHeroContainer.innerHTML = `
+          <div onclick="openMatchDetailModal('${nextMatch.id}')" class="cursor-pointer relative overflow-hidden rounded-2xl bg-gradient-to-br from-pitch-800 via-pitch-900 to-pitch-950 border border-emerald-500/40 p-5 shadow-xl shadow-emerald-950/30 hover:border-emerald-400 transition">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="flex items-center gap-2">
+                <span class="bg-emerald-500 text-pitch-950 text-[10px] font-black px-2 py-0.5 rounded uppercase tracking-wider">NEXT MATCH</span>
+                <span class="${league.badgeColor} text-white text-[10px] font-bold px-2 py-0.5 rounded">${league.short}</span>
+                <span class="text-xs text-slate-400 font-medium">${nextMatch.matchday}</span>
+              </div>
+              <span class="text-xs font-bold text-emerald-300 bg-emerald-950/80 border border-emerald-500/30 px-2.5 py-1 rounded-lg">
+                ${nextMatch.dateJST}
+              </span>
+            </div>
+            <div class="grid grid-cols-3 items-center gap-2 my-2">
+              <div class="flex flex-col items-center text-center gap-2">
+                ${renderTeamBadge(home.id, 'lg')}
+                <span class="text-xs sm:text-sm font-extrabold text-white leading-tight">${home.name}</span>
+              </div>
+              <div class="flex flex-col items-center justify-center">
+                <span class="text-xs font-bold text-slate-400 tracking-widest mb-1">KICK OFF</span>
+                <div class="px-3 py-1.5 rounded-xl bg-pitch-950/90 border border-slate-700/80 text-sm sm:text-base font-black text-emerald-400">
+                  ${(nextMatch.dateJST.split(' ')[1]) || 'TBD'}
+                </div>
+                <span class="text-[10px] text-slate-400 mt-1.5">日本時間</span>
+              </div>
+              <div class="flex flex-col items-center text-center gap-2">
+                ${renderTeamBadge(away.id, 'lg')}
+                <span class="text-xs sm:text-sm font-extrabold text-white leading-tight">${away.name}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        nextMatchHeroContainer.innerHTML = '';
+      }
+
+      const sortedList = [...favMatches].sort((a, b) => b.sortOrder - a.sortOrder);
+      myTeamMatchesList.innerHTML = sortedList.map(m => renderMatchCard(m, true)).join('');
+    }
+
+    function switchLeagueSubTab(subTab) {
+      state.leagueSubTab = subTab;
+      renderLeagueView();
+    }
+
+    function renderLeagueView() {
+      const leagueSelector = document.getElementById('leagueSelector');
+      const leagueMatchesList = document.getElementById('leagueMatchesList');
+      const leagueMatchesContainer = document.getElementById('leagueMatchesContainer');
+      const leagueStandingsContainer = document.getElementById('leagueStandingsContainer');
+      const subTabMatches = document.getElementById('subTabMatches');
+      const subTabStandings = document.getElementById('subTabStandings');
+
+      leagueSelector.innerHTML = LEAGUES.map(l => {
+        const isSelected = l.id === state.selectedLeagueId;
+        return `
+          <button type="button" onclick="selectLeague('${l.id}')"
+            class="shrink-0 px-3.5 py-2 rounded-full text-xs font-bold transition border ${
+              isSelected
+                ? 'bg-emerald-500 text-pitch-950 border-emerald-400 shadow-md shadow-emerald-500/20'
+                : 'bg-pitch-900 text-slate-300 border-slate-800 hover:border-slate-600'
+            }">
+            ${l.short}
+          </button>
+        `;
+      }).join('');
+
+      if (state.leagueSubTab === 'MATCHES') {
+        subTabMatches.className = 'py-2 text-xs font-extrabold rounded-lg bg-slate-800 text-emerald-400 shadow-sm border border-slate-700/80 transition flex items-center justify-center gap-1.5';
+        subTabStandings.className = 'py-2 text-xs font-extrabold rounded-lg text-slate-400 hover:text-white transition flex items-center justify-center gap-1.5';
+        leagueMatchesContainer.classList.remove('hidden');
+        leagueStandingsContainer.classList.add('hidden');
+      } else {
+        subTabStandings.className = 'py-2 text-xs font-extrabold rounded-lg bg-slate-800 text-emerald-400 shadow-sm border border-slate-700/80 transition flex items-center justify-center gap-1.5';
+        subTabMatches.className = 'py-2 text-xs font-extrabold rounded-lg text-slate-400 hover:text-white transition flex items-center justify-center gap-1.5';
+        leagueMatchesContainer.classList.add('hidden');
+        leagueStandingsContainer.classList.remove('hidden');
+        renderStandingsTable();
+        return;
+      }
+
+      let filtered = getActiveMatches().filter(m => m.leagueId === state.selectedLeagueId);
+      if (state.statusFilter !== 'ALL') {
+        filtered = filtered.filter(m => m.status === state.statusFilter);
+      }
+      filtered.sort((a, b) => b.sortOrder - a.sortOrder);
+
+      if (filtered.length === 0) {
+        leagueMatchesList.innerHTML = `
+          <div class="bg-pitch-900 border border-slate-800 rounded-2xl p-8 text-center text-xs text-slate-400">
+            該当する試合データがありません
+          </div>
+        `;
+        return;
+      }
+
+      leagueMatchesList.innerHTML = filtered.map(m => renderMatchCard(m, false)).join('');
+    }
+
+    function renderStandingsTable() {
+      const wrapper = document.getElementById('standingsTableWrapper');
+      const legend = document.getElementById('standingsLegend');
+      const rows = getActiveStandings(state.selectedLeagueId);
+
+      wrapper.innerHTML = `
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 bg-pitch-950/60 text-[11px] font-bold text-slate-400">
+                <th class="py-3 pl-3 pr-2 w-10 text-center">順位</th>
+                <th class="py-3 px-2">クラブ</th>
+                <th class="py-3 px-2 text-center">試合</th>
+                <th class="py-3 px-2 text-center hidden sm:table-cell">勝-分-敗</th>
+                <th class="py-3 px-2 text-center">得失</th>
+                <th class="py-3 pl-2 pr-4 text-right text-slate-200">勝点</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/70 text-xs">
+              ${rows.map(r => {
+                const team = TEAMS[r.teamId] || { id: r.teamId, name: r.teamId, short: r.teamId, bg: '#1E293B', text: '#F8FAFC' };
+                const isFav = state.favoriteTeamIds.includes(r.teamId);
+                return `
+                  <tr class="${isFav ? 'bg-emerald-500/10' : 'hover:bg-pitch-800/50'} transition">
+                    <td class="py-3 pl-2 pr-2 text-center font-extrabold ${isFav ? 'text-emerald-300' : 'text-slate-300'}">${r.rank}</td>
+                    <td class="py-3 px-2">
+                      <div class="flex items-center gap-2.5">
+                        ${renderTeamBadge(team.id, 'md')}
+                        <span class="font-bold truncate ${isFav ? 'text-emerald-300' : 'text-white'}">${team.name}</span>
+                      </div>
+                    </td>
+                    <td class="py-3 px-2 text-center text-slate-300 font-medium">${r.played}</td>
+                    <td class="py-3 px-2 text-center text-slate-400 hidden sm:table-cell">${r.won}-${r.drawn}-${r.lost}</td>
+                    <td class="py-3 px-2 text-center font-semibold text-slate-200">${r.gd}</td>
+                    <td class="py-3 pl-2 pr-4 text-right font-black text-sm text-white">${r.points}</td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+      legend.innerHTML = `<span class="text-slate-400">※順位表は最新データに基づいて表示されます</span>`;
+    }
+
+    function renderMatchCard(match, showLeagueTag) {
+      const league = getLeagueInfo(match.leagueId);
+      const home = TEAMS[match.homeId] || { id: match.homeId, name: match.homeId, short: match.homeId, bg: '#1E293B', text: '#F8FAFC' };
+      const away = TEAMS[match.awayId] || { id: match.awayId, name: match.awayId, short: match.awayId, bg: '#1E293B', text: '#F8FAFC' };
+      const isFinished = match.status === 'FINISHED';
+      const isHomeFav = state.favoriteTeamIds.includes(home.id);
+      const isAwayFav = state.favoriteTeamIds.includes(away.id);
+
+      return `
+        <div onclick="openMatchDetailModal('${match.id}')"
+          class="cursor-pointer bg-pitch-900 hover:bg-pitch-800/80 active:scale-[0.995] transition border ${
+            (isHomeFav || isAwayFav) ? 'border-emerald-500/30' : 'border-slate-800/90'
+          } rounded-2xl p-4 shadow-sm">
+          <div class="flex items-center justify-between text-[11px] text-slate-400 mb-3 pb-2 border-b border-slate-800/70">
+            <div class="flex items-center gap-2">
+              ${showLeagueTag ? `<span class="${league.badgeColor} text-white font-bold px-2 py-0.5 rounded text-[10px]">${league.short}</span>` : ''}
+              <span class="font-semibold text-slate-300">${match.matchday}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="font-medium text-slate-300">${match.dateJST}</span>
+              ${isFinished
+                ? `<span class="bg-slate-800 text-slate-300 px-2 py-0.5 rounded font-bold text-[10px]">試合終了</span>`
+                : `<span class="bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 px-2 py-0.5 rounded font-bold text-[10px]">予定</span>`
+              }
+            </div>
+          </div>
+
+          <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
+            <div class="flex items-center justify-between gap-2 min-w-0">
+              <div class="flex items-center gap-2.5 min-w-0">
+                ${renderTeamBadge(home.id, 'md')}
+                <span class="text-xs sm:text-sm font-bold truncate ${isHomeFav ? 'text-emerald-300' : 'text-white'}">${home.name}</span>
+              </div>
+              <button type="button" onclick="event.stopPropagation(); toggleFavoriteTeam('${home.id}')"
+                class="text-sm shrink-0 p-1 rounded hover:bg-slate-800 transition ${isHomeFav ? 'text-amber-400' : 'text-slate-600 hover:text-slate-400'}">★</button>
+            </div>
+
+            <div class="px-3 py-1.5 rounded-xl bg-pitch-950 border border-slate-800 text-center min-w-[76px]">
+              ${isFinished
+                ? `<span class="text-base font-black text-white tracking-wider">${match.homeScore} - ${match.awayScore}</span>`
+                : `<span class="text-xs font-extrabold text-emerald-400">${(match.dateJST.split(' ')[1]) || 'TBD'}</span>`
+              }
+            </div>
+
+            <div class="flex items-center justify-between gap-2 min-w-0">
+              <button type="button" onclick="event.stopPropagation(); toggleFavoriteTeam('${away.id}')"
+                class="text-sm shrink-0 p-1 rounded hover:bg-slate-800 transition ${isAwayFav ? 'text-amber-400' : 'text-slate-600 hover:text-slate-400'}">★</button>
+              <div class="flex items-center justify-end gap-2.5 min-w-0">
+                <span class="text-xs sm:text-sm font-bold truncate text-right ${isAwayFav ? 'text-emerald-300' : 'text-white'}">${away.name}</span>
+                ${renderTeamBadge(away.id, 'md')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openMatchDetailModal(matchId) {
+      const match = getActiveMatches().find(m => m.id === matchId);
+      if (!match) return;
+      const league = getLeagueInfo(match.leagueId);
+      const home = TEAMS[match.homeId] || { id: match.homeId, name: match.homeId, short: match.homeId, bg: '#1E293B', text: '#F8FAFC' };
+      const away = TEAMS[match.awayId] || { id: match.awayId, name: match.awayId, short: match.awayId, bg: '#1E293B', text: '#F8FAFC' };
+      const isFinished = match.status === 'FINISHED';
+
+      document.getElementById('detailModalHeaderMeta').innerHTML = `
+        <span class="${league.badgeColor} text-white text-[10px] font-bold px-2 py-0.5 rounded">${league.short}</span>
+        <span class="text-xs font-bold text-slate-300">${match.matchday}</span>
+      `;
+
+      document.getElementById('matchDetailBody').innerHTML = `
+        <div class="bg-gradient-to-b from-pitch-800/60 to-pitch-950 border border-slate-800 rounded-2xl p-5 text-center">
+          <p class="text-[11px] font-semibold text-slate-400 mb-3">${match.dateJST} JST</p>
+          <div class="grid grid-cols-3 items-center gap-2">
+            <div class="flex flex-col items-center gap-2">
+              ${renderTeamBadge(home.id, 'lg')}
+              <span class="text-xs font-extrabold text-white leading-tight">${home.name}</span>
+            </div>
+            <div>
+              ${isFinished
+                ? `<div class="text-2xl sm:text-3xl font-black text-white tracking-wider">${match.homeScore} - ${match.awayScore}</div>`
+                : `<div class="text-lg font-black text-emerald-400">VS</div>`
+              }
+            </div>
+            <div class="flex flex-col items-center gap-2">
+              ${renderTeamBadge(away.id, 'lg')}
+              <span class="text-xs font-extrabold text-white leading-tight">${away.name}</span>
+            </div>
+          </div>
+        </div>
+        <div class="bg-pitch-950/60 border border-slate-800/80 rounded-xl p-3.5 space-y-2 text-xs">
+          <div class="flex items-center justify-between">
+            <span class="text-slate-400">🏟️ スタジアム</span>
+            <span class="font-semibold text-slate-200">${match.venue || '未定'}</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-slate-400">🏆 大会</span>
+            <span class="font-semibold text-slate-200">${league.name}</span>
+          </div>
+        </div>
+      `;
+
+      const modal = document.getElementById('matchDetailModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeMatchDetailModal() {
+      const modal = document.getElementById('matchDetailModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderFavModalList() {
+      const modalTeamList = document.getElementById('modalTeamList');
+      modalTeamList.innerHTML = Object.values(TEAMS).map(team => {
+        const isFav = state.favoriteTeamIds.includes(team.id);
+        const league = getLeagueInfo(team.league);
+        return `
+          <button type="button" onclick="toggleFavoriteTeam('${team.id}')"
+            class="w-full flex items-center justify-between p-3 rounded-xl border transition ${
+              isFav
+                ? 'bg-emerald-500/15 border-emerald-500/50 text-white'
+                : 'bg-pitch-950/60 border-slate-800 text-slate-300 hover:border-slate-700'
+            }">
+            <div class="flex items-center gap-3">
+              ${renderTeamBadge(team.id, 'md')}
+              <div class="text-left">
+                <p class="text-sm font-bold leading-tight">${team.name}</p>
+                <p class="text-[11px] text-slate-400 mt-0.5">${league.name}</p>
+              </div>
+            </div>
+            <span class="text-lg ${isFav ? 'text-amber-400' : 'text-slate-600'}">${isFav ? '★' : '☆'}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function openFavModal() {
+      renderFavModalList();
+      const modal = document.getElementById('favModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeFavModal() {
+      const modal = document.getElementById('favModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openApiModal() {
+      const modal = document.getElementById('apiModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeApiModal() {
+      const modal = document.getElementById('apiModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      const tabMyTeam = document.getElementById('tabMyTeam');
+      const tabLeagues = document.getElementById('tabLeagues');
+      const viewMyTeam = document.getElementById('viewMyTeam');
+      const viewLeagues = document.getElementById('viewLeagues');
+
+      if (tabName === 'MY_TEAM') {
+        tabMyTeam.className = 'relative py-3 text-sm font-bold text-emerald-400 transition flex items-center justify-center gap-2 border-b-2 border-emerald-400';
+        tabLeagues.className = 'relative py-3 text-sm font-bold text-slate-400 hover:text-slate-200 transition flex items-center justify-center gap-2 border-b-2 border-transparent';
+        viewMyTeam.classList.remove('hidden');
+        viewLeagues.classList.add('hidden');
+      } else {
+        tabLeagues.className = 'relative py-3 text-sm font-bold text-emerald-400 transition flex items-center justify-center gap-2 border-b-2 border-emerald-400';
+        tabMyTeam.className = 'relative py-3 text-sm font-bold text-slate-400 hover:text-slate-200 transition flex items-center justify-center gap-2 border-b-2 border-transparent';
+        viewLeagues.classList.remove('hidden');
+        viewMyTeam.classList.add('hidden');
+      }
+    }
+
+    function selectLeague(leagueId) {
+      state.selectedLeagueId = leagueId;
+      renderLeagueView();
+    }
+
+    function renderAll() {
+      const favCountBadge = document.getElementById('favCountBadge');
+      if (favCountBadge) favCountBadge.textContent = state.favoriteTeamIds.length;
+      renderMyTeamView();
+      renderLeagueView();
+      const favModal = document.getElementById('favModal');
+      if (favModal && !favModal.classList.contains('hidden')) {
+        renderFavModalList();
+      }
+    }
+
+    function initApp() {
+      try {
+        const savedFavs = JSON.parse(localStorage.getItem(STORAGE_KEYS.FAVS) || 'null');
+        if (Array.isArray(savedFavs) && savedFavs.length > 0) {
+          state.favoriteTeamIds = savedFavs.filter(id => Boolean(TEAMS[id]));
+          if (state.favoriteTeamIds.length === 0) state.favoriteTeamIds = ['LIV'];
+        }
+        const savedCustom = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM) || 'null');
+        if (savedCustom && Array.isArray(savedCustom.matches) && savedCustom.matches.length > 0) {
+          state.liveMatches = savedCustom.matches;
+          state.liveStandings = savedCustom.standings || {};
+          state.isLiveMode = true;
+          document.getElementById('dataSourceStatusText').textContent =
+            `🔵 JSONデータ表示中（${state.liveMatches.length}試合を反映）`;
+        }
+      } catch (e) {}
+
+      document.getElementById('tabMyTeam')?.addEventListener('click', () => switchTab('MY_TEAM'));
+      document.getElementById('tabLeagues')?.addEventListener('click', () => switchTab('LEAGUES'));
+      document.getElementById('openFavModalBtn')?.addEventListener('click', openFavModal);
+      document.getElementById('inlineAddFavBtn')?.addEventListener('click', openFavModal);
+      document.getElementById('closeFavModalBtn')?.addEventListener('click', closeFavModal);
+      document.getElementById('saveFavModalBtn')?.addEventListener('click', () => {
+        try {
+          localStorage.setItem(STORAGE_KEYS.FAVS, JSON.stringify(state.favoriteTeamIds));
+        } catch (e) {}
+        closeFavModal();
+      });
+      document.getElementById('closeMatchDetailBtn')?.addEventListener('click', closeMatchDetailModal);
+      document.getElementById('matchDetailModal')?.addEventListener('click', (e) => {
+        if (e.target.id === 'matchDetailModal') closeMatchDetailModal();
+      });
+      document.getElementById('openApiModalBtn')?.addEventListener('click', openApiModal);
+      document.getElementById('closeApiModalBtn')?.addEventListener('click', closeApiModal);
+      document.getElementById('apiModal')?.addEventListener('click', (e) => {
+        if (e.target.id === 'apiModal') closeApiModal();
+      });
+      document.getElementById('reloadDataJsonBtn')?.addEventListener('click', () => loadExternalDataJson(true));
+      document.getElementById('resetSampleDataBtn')?.addEventListener('click', resetToSampleData);
+      document.getElementById('applyManualJsonBtn')?.addEventListener('click', applyManualJsonData);
+
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          state.statusFilter = e.currentTarget.dataset.filter;
+          document.querySelectorAll('.filter-btn').forEach(b => {
+            b.className = 'filter-btn py-1.5 text-xs font-bold rounded-lg text-slate-400 hover:text-white transition';
+          });
+          e.currentTarget.className = 'filter-btn py-1.5 text-xs font-bold rounded-lg bg-emerald-500 text-pitch-950 shadow transition';
+          renderLeagueView();
+        });
+      });
+
+      renderAll();
+      loadExternalDataJson(false);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
