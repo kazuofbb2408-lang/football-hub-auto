@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T19:16:17.885Z",
+  "updatedAt": "2026-12-12T01:27:17.962Z",
   "matches": [
     {
       "id": "gh_PL_560901",
@@ -1473,12 +1473,12 @@
       {
         "rank": 5,
         "teamId": "SEV",
-        "played": 15,
+        "played": 16,
         "won": 7,
-        "drawn": 4,
+        "drawn": 5,
         "lost": 4,
         "gd": "+5",
-        "points": 25,
+        "points": 26,
         "zone": null
       },
       {
@@ -1627,12 +1627,12 @@
       {
         "rank": 19,
         "teamId": "ELC",
-        "played": 15,
+        "played": 16,
         "won": 2,
-        "drawn": 5,
+        "drawn": 6,
         "lost": 8,
         "gd": "-9",
-        "points": 11,
+        "points": 12,
         "zone": null
       },
       {
@@ -2024,7 +2024,7 @@
       },
       {
         "rank": 35,
-        "teamId": "SAB",
+        "teamId": "UNK",
         "played": 6,
         "won": 1,
         "drawn": 0,
