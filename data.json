@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T07:27:47.330Z",
+  "updatedAt": "2026-12-12T13:11:32.086Z",
   "matches": [
     {
       "id": "gh_PL_560901",
@@ -1517,11 +1517,11 @@
       {
         "rank": 9,
         "teamId": "ALA",
-        "played": 15,
+        "played": 16,
         "won": 5,
         "drawn": 5,
-        "lost": 5,
-        "gd": "+1",
+        "lost": 6,
+        "gd": "0",
         "points": 20,
         "zone": null
       },
@@ -1593,6 +1593,17 @@
       },
       {
         "rank": 16,
+        "teamId": "LEV",
+        "played": 16,
+        "won": 3,
+        "drawn": 6,
+        "lost": 7,
+        "gd": "-7",
+        "points": 15,
+        "zone": null
+      },
+      {
+        "rank": 17,
         "teamId": "CEL",
         "played": 15,
         "won": 2,
@@ -1603,7 +1614,7 @@
         "zone": null
       },
       {
-        "rank": 17,
+        "rank": 18,
         "teamId": "GET",
         "played": 15,
         "won": 3,
@@ -1611,17 +1622,6 @@
         "lost": 8,
         "gd": "-16",
         "points": 13,
-        "zone": null
-      },
-      {
-        "rank": 18,
-        "teamId": "LEV",
-        "played": 15,
-        "won": 2,
-        "drawn": 6,
-        "lost": 7,
-        "gd": "-8",
-        "points": 12,
         "zone": null
       },
       {
