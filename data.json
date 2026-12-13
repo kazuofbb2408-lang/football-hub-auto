@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T13:13:58.954Z",
+  "updatedAt": "2026-12-13T19:05:07.177Z",
   "matches": [
     {
       "id": "gh_PL_560901",
@@ -1207,12 +1207,12 @@
       {
         "rank": 1,
         "teamId": "ARS",
-        "played": 14,
-        "won": 9,
+        "played": 15,
+        "won": 10,
         "drawn": 4,
         "lost": 1,
-        "gd": "+10",
-        "points": 31,
+        "gd": "+13",
+        "points": 34,
         "zone": "CL"
       },
       {
@@ -1228,6 +1228,17 @@
       },
       {
         "rank": 3,
+        "teamId": "BHA",
+        "played": 15,
+        "won": 8,
+        "drawn": 3,
+        "lost": 4,
+        "gd": "+17",
+        "points": 27,
+        "zone": "CL"
+      },
+      {
+        "rank": 4,
         "teamId": "LIV",
         "played": 15,
         "won": 7,
@@ -1238,7 +1249,7 @@
         "zone": "CL"
       },
       {
-        "rank": 4,
+        "rank": 5,
         "teamId": "BRE",
         "played": 15,
         "won": 6,
@@ -1246,17 +1257,6 @@
         "lost": 2,
         "gd": "+15",
         "points": 25,
-        "zone": "CL"
-      },
-      {
-        "rank": 5,
-        "teamId": "BHA",
-        "played": 14,
-        "won": 7,
-        "drawn": 3,
-        "lost": 4,
-        "gd": "+16",
-        "points": 24,
         "zone": null
       },
       {
@@ -1283,12 +1283,12 @@
       },
       {
         "rank": 8,
-        "teamId": "BOU",
-        "played": 14,
-        "won": 6,
-        "drawn": 4,
-        "lost": 4,
-        "gd": "+3",
+        "teamId": "AVL",
+        "played": 15,
+        "won": 5,
+        "drawn": 7,
+        "lost": 3,
+        "gd": "+4",
         "points": 22,
         "zone": null
       },
@@ -1305,6 +1305,17 @@
       },
       {
         "rank": 10,
+        "teamId": "BOU",
+        "played": 15,
+        "won": 6,
+        "drawn": 4,
+        "lost": 5,
+        "gd": "0",
+        "points": 22,
+        "zone": null
+      },
+      {
+        "rank": 11,
         "teamId": "HUL",
         "played": 14,
         "won": 5,
@@ -1315,7 +1326,7 @@
         "zone": null
       },
       {
-        "rank": 11,
+        "rank": 12,
         "teamId": "TOT",
         "played": 14,
         "won": 5,
@@ -1326,47 +1337,36 @@
         "zone": null
       },
       {
-        "rank": 12,
-        "teamId": "AVL",
-        "played": 14,
-        "won": 4,
-        "drawn": 7,
-        "lost": 3,
-        "gd": "-2",
-        "points": 19,
-        "zone": null
-      },
-      {
         "rank": 13,
         "teamId": "EVE",
-        "played": 14,
+        "played": 15,
         "won": 4,
         "drawn": 6,
-        "lost": 4,
-        "gd": "-3",
+        "lost": 5,
+        "gd": "-4",
         "points": 18,
         "zone": null
       },
       {
         "rank": 14,
-        "teamId": "COV",
-        "played": 14,
-        "won": 5,
-        "drawn": 0,
-        "lost": 9,
-        "gd": "-11",
+        "teamId": "NOT",
+        "played": 15,
+        "won": 3,
+        "drawn": 6,
+        "lost": 6,
+        "gd": "-5",
         "points": 15,
         "zone": null
       },
       {
         "rank": 15,
-        "teamId": "NOT",
-        "played": 14,
-        "won": 3,
-        "drawn": 5,
-        "lost": 6,
-        "gd": "-5",
-        "points": 14,
+        "teamId": "COV",
+        "played": 15,
+        "won": 5,
+        "drawn": 0,
+        "lost": 10,
+        "gd": "-17",
+        "points": 15,
         "zone": null
       },
       {
@@ -1383,16 +1383,27 @@
       {
         "rank": 17,
         "teamId": "SUN",
-        "played": 14,
+        "played": 15,
         "won": 3,
-        "drawn": 3,
+        "drawn": 4,
         "lost": 8,
         "gd": "-11",
-        "points": 12,
+        "points": 13,
         "zone": null
       },
       {
         "rank": 18,
+        "teamId": "MUN",
+        "played": 15,
+        "won": 2,
+        "drawn": 6,
+        "lost": 7,
+        "gd": "-12",
+        "points": 12,
+        "zone": null
+      },
+      {
+        "rank": 19,
         "teamId": "IPS",
         "played": 15,
         "won": 3,
@@ -1403,25 +1414,14 @@
         "zone": null
       },
       {
-        "rank": 19,
-        "teamId": "MUN",
-        "played": 14,
-        "won": 2,
-        "drawn": 5,
-        "lost": 7,
-        "gd": "-12",
-        "points": 11,
-        "zone": null
-      },
-      {
         "rank": 20,
         "teamId": "CRY",
-        "played": 14,
+        "played": 15,
         "won": 2,
-        "drawn": 2,
+        "drawn": 3,
         "lost": 10,
         "gd": "-17",
-        "points": 8,
+        "points": 9,
         "zone": null
       }
     ],
@@ -1483,6 +1483,28 @@
       },
       {
         "rank": 6,
+        "teamId": "RSO",
+        "played": 17,
+        "won": 8,
+        "drawn": 1,
+        "lost": 8,
+        "gd": "-6",
+        "points": 25,
+        "zone": null
+      },
+      {
+        "rank": 7,
+        "teamId": "ATH",
+        "played": 16,
+        "won": 6,
+        "drawn": 6,
+        "lost": 4,
+        "gd": "+9",
+        "points": 24,
+        "zone": null
+      },
+      {
+        "rank": 8,
         "teamId": "VIL",
         "played": 16,
         "won": 7,
@@ -1490,28 +1512,6 @@
         "lost": 6,
         "gd": "+6",
         "points": 24,
-        "zone": null
-      },
-      {
-        "rank": 7,
-        "teamId": "ATH",
-        "played": 15,
-        "won": 6,
-        "drawn": 5,
-        "lost": 4,
-        "gd": "+9",
-        "points": 23,
-        "zone": null
-      },
-      {
-        "rank": 8,
-        "teamId": "RSO",
-        "played": 16,
-        "won": 7,
-        "drawn": 1,
-        "lost": 8,
-        "gd": "-8",
-        "points": 22,
         "zone": null
       },
       {
@@ -1538,6 +1538,17 @@
       },
       {
         "rank": 11,
+        "teamId": "DEP",
+        "played": 16,
+        "won": 4,
+        "drawn": 7,
+        "lost": 5,
+        "gd": "-4",
+        "points": 19,
+        "zone": null
+      },
+      {
+        "rank": 12,
         "teamId": "OSA",
         "played": 15,
         "won": 5,
@@ -1545,17 +1556,6 @@
         "lost": 6,
         "gd": "-8",
         "points": 19,
-        "zone": null
-      },
-      {
-        "rank": 12,
-        "teamId": "DEP",
-        "played": 15,
-        "won": 4,
-        "drawn": 6,
-        "lost": 5,
-        "gd": "-4",
-        "points": 18,
         "zone": null
       },
       {
@@ -1616,11 +1616,11 @@
       {
         "rank": 18,
         "teamId": "GET",
-        "played": 15,
+        "played": 16,
         "won": 3,
         "drawn": 4,
-        "lost": 8,
-        "gd": "-16",
+        "lost": 9,
+        "gd": "-18",
         "points": 13,
         "zone": null
       },
@@ -2024,7 +2024,7 @@
       },
       {
         "rank": 35,
-        "teamId": "SAB",
+        "teamId": "UNK",
         "played": 6,
         "won": 1,
         "drawn": 0,
