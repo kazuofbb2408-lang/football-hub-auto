@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T19:04:19.070Z",
+  "updatedAt": "2026-12-13T01:37:00.934Z",
   "matches": [
     {
       "id": "gh_PL_560901",
@@ -1219,11 +1219,11 @@
         "rank": 2,
         "teamId": "MCI",
         "played": 15,
-        "won": 9,
-        "drawn": 3,
+        "won": 8,
+        "drawn": 4,
         "lost": 3,
-        "gd": "+11",
-        "points": 30,
+        "gd": "+10",
+        "points": 28,
         "zone": "CL"
       },
       {
@@ -1272,23 +1272,23 @@
       },
       {
         "rank": 7,
+        "teamId": "CHE",
+        "played": 15,
+        "won": 7,
+        "drawn": 2,
+        "lost": 6,
+        "gd": "+3",
+        "points": 23,
+        "zone": null
+      },
+      {
+        "rank": 8,
         "teamId": "BOU",
         "played": 14,
         "won": 6,
         "drawn": 4,
         "lost": 4,
         "gd": "+3",
-        "points": 22,
-        "zone": null
-      },
-      {
-        "rank": 8,
-        "teamId": "CHE",
-        "played": 15,
-        "won": 7,
-        "drawn": 1,
-        "lost": 7,
-        "gd": "+2",
         "points": 22,
         "zone": null
       },
@@ -1433,7 +1433,7 @@
         "won": 16,
         "drawn": 0,
         "lost": 1,
-        "gd": "+47",
+        "gd": "+50",
         "points": 48,
         "zone": "CL"
       },
@@ -1462,12 +1462,12 @@
       {
         "rank": 4,
         "teamId": "BET",
-        "played": 15,
+        "played": 16,
         "won": 9,
-        "drawn": 3,
+        "drawn": 4,
         "lost": 3,
         "gd": "+5",
-        "points": 30,
+        "points": 31,
         "zone": "CL"
       },
       {
@@ -1528,12 +1528,12 @@
       {
         "rank": 10,
         "teamId": "SAN",
-        "played": 15,
+        "played": 16,
         "won": 6,
-        "drawn": 2,
+        "drawn": 3,
         "lost": 7,
         "gd": "-11",
-        "points": 20,
+        "points": 21,
         "zone": null
       },
       {
@@ -1642,7 +1642,7 @@
         "won": 0,
         "drawn": 5,
         "lost": 11,
-        "gd": "-24",
+        "gd": "-27",
         "points": 5,
         "zone": null
       }
