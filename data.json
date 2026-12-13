@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T07:55:33.724Z",
+  "updatedAt": "2026-12-13T13:13:58.954Z",
   "matches": [
     {
       "id": "gh_PL_560901",
@@ -1451,12 +1451,12 @@
       {
         "rank": 3,
         "teamId": "ATM",
-        "played": 16,
+        "played": 17,
         "won": 11,
-        "drawn": 1,
+        "drawn": 2,
         "lost": 4,
         "gd": "+15",
-        "points": 34,
+        "points": 35,
         "zone": "CL"
       },
       {
@@ -1583,12 +1583,12 @@
       {
         "rank": 15,
         "teamId": "VAL",
-        "played": 15,
+        "played": 16,
         "won": 4,
-        "drawn": 4,
+        "drawn": 5,
         "lost": 7,
         "gd": "-8",
-        "points": 16,
+        "points": 17,
         "zone": null
       },
       {
