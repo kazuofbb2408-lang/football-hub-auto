@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T19:05:07.177Z",
+  "updatedAt": "2026-12-14T01:31:21.969Z",
   "matches": [
     {
       "id": "gh_PL_560901",
@@ -1393,17 +1393,6 @@
       },
       {
         "rank": 18,
-        "teamId": "MUN",
-        "played": 15,
-        "won": 2,
-        "drawn": 6,
-        "lost": 7,
-        "gd": "-12",
-        "points": 12,
-        "zone": null
-      },
-      {
-        "rank": 19,
         "teamId": "IPS",
         "played": 15,
         "won": 3,
@@ -1414,14 +1403,25 @@
         "zone": null
       },
       {
+        "rank": 19,
+        "teamId": "MUN",
+        "played": 15,
+        "won": 2,
+        "drawn": 5,
+        "lost": 8,
+        "gd": "-13",
+        "points": 11,
+        "zone": null
+      },
+      {
         "rank": 20,
         "teamId": "CRY",
         "played": 15,
-        "won": 2,
-        "drawn": 3,
+        "won": 3,
+        "drawn": 2,
         "lost": 10,
-        "gd": "-17",
-        "points": 9,
+        "gd": "-16",
+        "points": 11,
         "zone": null
       }
     ],
@@ -1440,12 +1440,12 @@
       {
         "rank": 2,
         "teamId": "RMA",
-        "played": 16,
-        "won": 12,
+        "played": 17,
+        "won": 13,
         "drawn": 1,
         "lost": 3,
-        "gd": "+25",
-        "points": 37,
+        "gd": "+30",
+        "points": 40,
         "zone": "CL"
       },
       {
@@ -1550,11 +1550,11 @@
       {
         "rank": 12,
         "teamId": "OSA",
-        "played": 15,
+        "played": 16,
         "won": 5,
         "drawn": 4,
-        "lost": 6,
-        "gd": "-8",
+        "lost": 7,
+        "gd": "-13",
         "points": 19,
         "zone": null
       },
