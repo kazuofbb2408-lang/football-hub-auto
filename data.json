@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T19:23:26.597Z",
+  "updatedAt": "2026-12-15T01:31:41.990Z",
   "matches": [
     {
       "id": "gh_PL_560901",
@@ -1261,7 +1261,7 @@
       },
       {
         "rank": 6,
-        "teamId": "LEE",
+        "teamId": "HUL",
         "played": 15,
         "won": 6,
         "drawn": 6,
@@ -1272,6 +1272,17 @@
       },
       {
         "rank": 7,
+        "teamId": "LEE",
+        "played": 15,
+        "won": 6,
+        "drawn": 6,
+        "lost": 3,
+        "gd": "+7",
+        "points": 24,
+        "zone": null
+      },
+      {
+        "rank": 8,
         "teamId": "CHE",
         "played": 15,
         "won": 7,
@@ -1282,7 +1293,7 @@
         "zone": null
       },
       {
-        "rank": 8,
+        "rank": 9,
         "teamId": "AVL",
         "played": 15,
         "won": 5,
@@ -1293,7 +1304,7 @@
         "zone": null
       },
       {
-        "rank": 9,
+        "rank": 10,
         "teamId": "NEW",
         "played": 15,
         "won": 6,
@@ -1304,7 +1315,7 @@
         "zone": null
       },
       {
-        "rank": 10,
+        "rank": 11,
         "teamId": "BOU",
         "played": 15,
         "won": 6,
@@ -1315,24 +1326,13 @@
         "zone": null
       },
       {
-        "rank": 11,
-        "teamId": "HUL",
-        "played": 14,
-        "won": 5,
-        "drawn": 6,
-        "lost": 3,
-        "gd": "+5",
-        "points": 21,
-        "zone": null
-      },
-      {
         "rank": 12,
         "teamId": "TOT",
-        "played": 14,
+        "played": 15,
         "won": 5,
         "drawn": 5,
-        "lost": 4,
-        "gd": "+3",
+        "lost": 5,
+        "gd": "+1",
         "points": 20,
         "zone": null
       },
@@ -1560,6 +1560,17 @@
       },
       {
         "rank": 13,
+        "teamId": "ESP",
+        "played": 16,
+        "won": 4,
+        "drawn": 6,
+        "lost": 6,
+        "gd": "0",
+        "points": 18,
+        "zone": null
+      },
+      {
+        "rank": 14,
         "teamId": "RAY",
         "played": 16,
         "won": 5,
@@ -1567,17 +1578,6 @@
         "lost": 8,
         "gd": "-12",
         "points": 18,
-        "zone": null
-      },
-      {
-        "rank": 14,
-        "teamId": "ESP",
-        "played": 15,
-        "won": 4,
-        "drawn": 5,
-        "lost": 6,
-        "gd": "0",
-        "points": 17,
         "zone": null
       },
       {
@@ -1594,12 +1594,12 @@
       {
         "rank": 16,
         "teamId": "CEL",
-        "played": 15,
+        "played": 16,
         "won": 2,
-        "drawn": 7,
+        "drawn": 8,
         "lost": 6,
         "gd": "-5",
-        "points": 13,
+        "points": 14,
         "zone": null
       },
       {
