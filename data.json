@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T06:44:58.382Z",
+  "updatedAt": "2026-12-19T12:40:42.677Z",
   "matches": [
     {
       "id": "gh_PL_560901",
@@ -1217,6 +1217,17 @@
       },
       {
         "rank": 2,
+        "teamId": "BRE",
+        "played": 16,
+        "won": 7,
+        "drawn": 7,
+        "lost": 2,
+        "gd": "+16",
+        "points": 28,
+        "zone": "CL"
+      },
+      {
+        "rank": 3,
         "teamId": "MCI",
         "played": 15,
         "won": 8,
@@ -1227,7 +1238,7 @@
         "zone": "CL"
       },
       {
-        "rank": 3,
+        "rank": 4,
         "teamId": "BHA",
         "played": 15,
         "won": 8,
@@ -1238,7 +1249,7 @@
         "zone": "CL"
       },
       {
-        "rank": 4,
+        "rank": 5,
         "teamId": "LIV",
         "played": 15,
         "won": 7,
@@ -1246,17 +1257,6 @@
         "lost": 3,
         "gd": "+6",
         "points": 26,
-        "zone": "CL"
-      },
-      {
-        "rank": 5,
-        "teamId": "BRE",
-        "played": 15,
-        "won": 6,
-        "drawn": 7,
-        "lost": 2,
-        "gd": "+15",
-        "points": 25,
         "zone": null
       },
       {
@@ -1305,22 +1305,22 @@
       },
       {
         "rank": 10,
-        "teamId": "NEW",
-        "played": 15,
-        "won": 6,
-        "drawn": 4,
-        "lost": 5,
-        "gd": "+1",
-        "points": 22,
-        "zone": null
-      },
-      {
-        "rank": 11,
         "teamId": "BOU",
         "played": 15,
         "won": 6,
         "drawn": 4,
         "lost": 5,
+        "gd": "0",
+        "points": 22,
+        "zone": null
+      },
+      {
+        "rank": 10,
+        "teamId": "NEW",
+        "played": 16,
+        "won": 6,
+        "drawn": 4,
+        "lost": 6,
         "gd": "0",
         "points": 22,
         "zone": null
