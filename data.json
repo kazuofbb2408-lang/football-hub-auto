@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T18:34:23.853Z",
+  "updatedAt": "2026-12-20T00:45:31.622Z",
   "matches": [
     {
       "id": "gh_PL_560901",
@@ -1429,12 +1429,12 @@
       {
         "rank": 1,
         "teamId": "BAR",
-        "played": 17,
-        "won": 16,
+        "played": 18,
+        "won": 17,
         "drawn": 0,
         "lost": 1,
-        "gd": "+50",
-        "points": 48,
+        "gd": "+53",
+        "points": 51,
         "zone": "CL"
       },
       {
@@ -1495,11 +1495,11 @@
       {
         "rank": 7,
         "teamId": "RSO",
-        "played": 17,
+        "played": 18,
         "won": 8,
         "drawn": 1,
-        "lost": 8,
-        "gd": "-6",
+        "lost": 9,
+        "gd": "-9",
         "points": 25,
         "zone": null
       },
