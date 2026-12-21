@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T18:44:23.821Z",
+  "updatedAt": "2026-12-21T01:16:36.334Z",
   "matches": [
     {
       "id": "gh_PL_560901",
@@ -1440,12 +1440,12 @@
       {
         "rank": 2,
         "teamId": "RMA",
-        "played": 17,
-        "won": 13,
+        "played": 18,
+        "won": 14,
         "drawn": 1,
         "lost": 3,
-        "gd": "+30",
-        "points": 40,
+        "gd": "+33",
+        "points": 43,
         "zone": "CL"
       },
       {
@@ -1518,11 +1518,11 @@
         "rank": 9,
         "teamId": "ALA",
         "played": 17,
-        "won": 5,
-        "drawn": 7,
+        "won": 6,
+        "drawn": 6,
         "lost": 5,
-        "gd": "+1",
-        "points": 22,
+        "gd": "+3",
+        "points": 24,
         "zone": null
       },
       {
@@ -1561,11 +1561,11 @@
       {
         "rank": 13,
         "teamId": "DEP",
-        "played": 16,
+        "played": 17,
         "won": 4,
         "drawn": 7,
-        "lost": 5,
-        "gd": "-4",
+        "lost": 6,
+        "gd": "-7",
         "points": 19,
         "zone": null
       },
@@ -1593,6 +1593,17 @@
       },
       {
         "rank": 16,
+        "teamId": "GET",
+        "played": 17,
+        "won": 4,
+        "drawn": 4,
+        "lost": 9,
+        "gd": "-17",
+        "points": 16,
+        "zone": null
+      },
+      {
+        "rank": 17,
         "teamId": "CEL",
         "played": 17,
         "won": 2,
@@ -1603,25 +1614,14 @@
         "zone": null
       },
       {
-        "rank": 17,
+        "rank": 18,
         "teamId": "LEV",
         "played": 17,
         "won": 2,
-        "drawn": 8,
-        "lost": 7,
-        "gd": "-8",
-        "points": 14,
-        "zone": null
-      },
-      {
-        "rank": 18,
-        "teamId": "GET",
-        "played": 17,
-        "won": 3,
-        "drawn": 5,
-        "lost": 9,
-        "gd": "-18",
-        "points": 14,
+        "drawn": 7,
+        "lost": 8,
+        "gd": "-9",
+        "points": 13,
         "zone": null
       },
       {
@@ -1629,10 +1629,10 @@
         "teamId": "ELC",
         "played": 17,
         "won": 2,
-        "drawn": 7,
-        "lost": 8,
-        "gd": "-9",
-        "points": 13,
+        "drawn": 6,
+        "lost": 9,
+        "gd": "-11",
+        "points": 12,
         "zone": null
       },
       {
