@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T06:48:36.438Z",
+  "updatedAt": "2026-12-26T12:42:22.283Z",
   "matches": [
     {
       "id": "gh_PL_560901",
@@ -1251,33 +1251,33 @@
       {
         "rank": 5,
         "teamId": "LEE",
-        "played": 16,
+        "played": 17,
         "won": 7,
-        "drawn": 6,
+        "drawn": 7,
         "lost": 3,
         "gd": "+10",
-        "points": 27,
+        "points": 28,
         "zone": null
       },
       {
         "rank": 6,
+        "teamId": "AVL",
+        "played": 17,
+        "won": 6,
+        "drawn": 8,
+        "lost": 3,
+        "gd": "+6",
+        "points": 26,
+        "zone": null
+      },
+      {
+        "rank": 7,
         "teamId": "BRE",
         "played": 16,
         "won": 6,
         "drawn": 7,
         "lost": 3,
         "gd": "+12",
-        "points": 25,
-        "zone": null
-      },
-      {
-        "rank": 7,
-        "teamId": "AVL",
-        "played": 16,
-        "won": 6,
-        "drawn": 7,
-        "lost": 3,
-        "gd": "+6",
         "points": 25,
         "zone": null
       },
