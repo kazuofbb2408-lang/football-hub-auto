@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T12:45:01.265Z",
+  "updatedAt": "2026-12-27T18:37:45.549Z",
   "matches": [
     {
       "id": "gh_PL_560901",
@@ -1283,6 +1283,17 @@
       },
       {
         "rank": 8,
+        "teamId": "CHE",
+        "played": 17,
+        "won": 8,
+        "drawn": 2,
+        "lost": 7,
+        "gd": "+3",
+        "points": 26,
+        "zone": null
+      },
+      {
+        "rank": 9,
         "teamId": "HUL",
         "played": 17,
         "won": 6,
@@ -1293,7 +1304,7 @@
         "zone": null
       },
       {
-        "rank": 9,
+        "rank": 10,
         "teamId": "NEW",
         "played": 17,
         "won": 7,
@@ -1301,17 +1312,6 @@
         "lost": 6,
         "gd": "+3",
         "points": 25,
-        "zone": null
-      },
-      {
-        "rank": 10,
-        "teamId": "CHE",
-        "played": 16,
-        "won": 7,
-        "drawn": 2,
-        "lost": 7,
-        "gd": "+1",
-        "points": 23,
         "zone": null
       },
       {
@@ -1339,11 +1339,11 @@
       {
         "rank": 13,
         "teamId": "NOT",
-        "played": 16,
+        "played": 17,
         "won": 4,
         "drawn": 6,
-        "lost": 6,
-        "gd": "-4",
+        "lost": 7,
+        "gd": "-6",
         "points": 18,
         "zone": null
       },
@@ -1372,16 +1372,27 @@
       {
         "rank": 16,
         "teamId": "COV",
-        "played": 16,
+        "played": 17,
         "won": 5,
         "drawn": 1,
-        "lost": 10,
-        "gd": "-17",
+        "lost": 11,
+        "gd": "-19",
         "points": 16,
         "zone": null
       },
       {
         "rank": 17,
+        "teamId": "MUN",
+        "played": 17,
+        "won": 3,
+        "drawn": 5,
+        "lost": 9,
+        "gd": "-12",
+        "points": 14,
+        "zone": null
+      },
+      {
+        "rank": 18,
         "teamId": "FUL",
         "played": 17,
         "won": 2,
@@ -1392,7 +1403,7 @@
         "zone": null
       },
       {
-        "rank": 18,
+        "rank": 19,
         "teamId": "IPS",
         "played": 17,
         "won": 3,
@@ -1403,7 +1414,7 @@
         "zone": null
       },
       {
-        "rank": 19,
+        "rank": 20,
         "teamId": "CRY",
         "played": 16,
         "won": 3,
@@ -1411,17 +1422,6 @@
         "lost": 10,
         "gd": "-16",
         "points": 12,
-        "zone": null
-      },
-      {
-        "rank": 20,
-        "teamId": "MUN",
-        "played": 16,
-        "won": 2,
-        "drawn": 5,
-        "lost": 9,
-        "gd": "-14",
-        "points": 11,
         "zone": null
       }
     ],
