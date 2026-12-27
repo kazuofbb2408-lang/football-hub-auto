@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T18:37:10.319Z",
+  "updatedAt": "2026-12-27T00:50:20.527Z",
   "matches": [
     {
       "id": "gh_PL_560901",
@@ -1217,6 +1217,17 @@
       },
       {
         "rank": 2,
+        "teamId": "MCI",
+        "played": 17,
+        "won": 10,
+        "drawn": 4,
+        "lost": 3,
+        "gd": "+12",
+        "points": 34,
+        "zone": "CL"
+      },
+      {
+        "rank": 3,
         "teamId": "BHA",
         "played": 17,
         "won": 10,
@@ -1227,25 +1238,14 @@
         "zone": "CL"
       },
       {
-        "rank": 3,
+        "rank": 4,
         "teamId": "LIV",
         "played": 17,
-        "won": 9,
-        "drawn": 5,
+        "won": 8,
+        "drawn": 6,
         "lost": 3,
-        "gd": "+8",
-        "points": 32,
-        "zone": "CL"
-      },
-      {
-        "rank": 4,
-        "teamId": "MCI",
-        "played": 16,
-        "won": 9,
-        "drawn": 4,
-        "lost": 3,
-        "gd": "+11",
-        "points": 31,
+        "gd": "+7",
+        "points": 30,
         "zone": "CL"
       },
       {
@@ -1283,24 +1283,24 @@
       },
       {
         "rank": 8,
-        "teamId": "NEW",
-        "played": 16,
-        "won": 7,
-        "drawn": 4,
-        "lost": 5,
-        "gd": "+4",
+        "teamId": "HUL",
+        "played": 17,
+        "won": 6,
+        "drawn": 7,
+        "lost": 4,
+        "gd": "+6",
         "points": 25,
         "zone": null
       },
       {
         "rank": 9,
-        "teamId": "HUL",
+        "teamId": "NEW",
         "played": 17,
-        "won": 6,
-        "drawn": 6,
-        "lost": 5,
-        "gd": "+5",
-        "points": 24,
+        "won": 7,
+        "drawn": 4,
+        "lost": 6,
+        "gd": "+3",
+        "points": 25,
         "zone": null
       },
       {
