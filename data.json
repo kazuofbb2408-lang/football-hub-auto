@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T18:37:45.549Z",
+  "updatedAt": "2026-12-28T00:54:54.363Z",
   "matches": [
     {
       "id": "gh_PL_560901",
@@ -1207,12 +1207,12 @@
       {
         "rank": 1,
         "teamId": "ARS",
-        "played": 16,
+        "played": 17,
         "won": 11,
-        "drawn": 4,
+        "drawn": 5,
         "lost": 1,
         "gd": "+14",
-        "points": 37,
+        "points": 38,
         "zone": "CL"
       },
       {
@@ -1404,6 +1404,17 @@
       },
       {
         "rank": 19,
+        "teamId": "CRY",
+        "played": 17,
+        "won": 3,
+        "drawn": 4,
+        "lost": 10,
+        "gd": "-16",
+        "points": 13,
+        "zone": null
+      },
+      {
+        "rank": 20,
         "teamId": "IPS",
         "played": 17,
         "won": 3,
@@ -1411,17 +1422,6 @@
         "lost": 10,
         "gd": "-17",
         "points": 13,
-        "zone": null
-      },
-      {
-        "rank": 20,
-        "teamId": "CRY",
-        "played": 16,
-        "won": 3,
-        "drawn": 3,
-        "lost": 10,
-        "gd": "-16",
-        "points": 12,
         "zone": null
       }
     ],
