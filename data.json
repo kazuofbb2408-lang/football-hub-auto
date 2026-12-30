@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T06:59:00.980Z",
+  "updatedAt": "2026-12-30T12:50:15.872Z",
   "matches": [
     {
       "id": "gh_PL_560901",
@@ -1647,6 +1647,403 @@
         "zone": null
       }
     ],
-    "CL": []
+    "CL": [
+      {
+        "rank": 1,
+        "teamId": "RMA",
+        "played": 6,
+        "won": 6,
+        "drawn": 0,
+        "lost": 0,
+        "gd": "+12",
+        "points": 18,
+        "zone": "CL"
+      },
+      {
+        "rank": 2,
+        "teamId": "BAR",
+        "played": 6,
+        "won": 5,
+        "drawn": 0,
+        "lost": 1,
+        "gd": "+12",
+        "points": 15,
+        "zone": "CL"
+      },
+      {
+        "rank": 3,
+        "teamId": "PSG",
+        "played": 6,
+        "won": 4,
+        "drawn": 2,
+        "lost": 0,
+        "gd": "+15",
+        "points": 14,
+        "zone": "CL"
+      },
+      {
+        "rank": 4,
+        "teamId": "COM",
+        "played": 6,
+        "won": 4,
+        "drawn": 1,
+        "lost": 1,
+        "gd": "+14",
+        "points": 13,
+        "zone": "CL"
+      },
+      {
+        "rank": 5,
+        "teamId": "BET",
+        "played": 6,
+        "won": 4,
+        "drawn": 1,
+        "lost": 1,
+        "gd": "+4",
+        "points": 13,
+        "zone": "CL"
+      },
+      {
+        "rank": 6,
+        "teamId": "BVB",
+        "played": 6,
+        "won": 4,
+        "drawn": 1,
+        "lost": 1,
+        "gd": "+3",
+        "points": 13,
+        "zone": "CL"
+      },
+      {
+        "rank": 7,
+        "teamId": "LIV",
+        "played": 6,
+        "won": 4,
+        "drawn": 0,
+        "lost": 2,
+        "gd": "+6",
+        "points": 12,
+        "zone": "CL"
+      },
+      {
+        "rank": 8,
+        "teamId": "SPO",
+        "played": 6,
+        "won": 3,
+        "drawn": 2,
+        "lost": 1,
+        "gd": "+4",
+        "points": 11,
+        "zone": "CL"
+      },
+      {
+        "rank": 9,
+        "teamId": "ARS",
+        "played": 6,
+        "won": 3,
+        "drawn": 2,
+        "lost": 1,
+        "gd": "+3",
+        "points": 11,
+        "zone": null
+      },
+      {
+        "rank": 10,
+        "teamId": "AVL",
+        "played": 6,
+        "won": 3,
+        "drawn": 1,
+        "lost": 2,
+        "gd": "+5",
+        "points": 10,
+        "zone": null
+      },
+      {
+        "rank": 11,
+        "teamId": "MCI",
+        "played": 6,
+        "won": 3,
+        "drawn": 1,
+        "lost": 2,
+        "gd": "+4",
+        "points": 10,
+        "zone": null
+      },
+      {
+        "rank": 12,
+        "teamId": "GAL",
+        "played": 6,
+        "won": 3,
+        "drawn": 1,
+        "lost": 2,
+        "gd": "0",
+        "points": 10,
+        "zone": null
+      },
+      {
+        "rank": 13,
+        "teamId": "INT",
+        "played": 6,
+        "won": 3,
+        "drawn": 0,
+        "lost": 3,
+        "gd": "+3",
+        "points": 9,
+        "zone": null
+      },
+      {
+        "rank": 14,
+        "teamId": "FCP",
+        "played": 6,
+        "won": 3,
+        "drawn": 0,
+        "lost": 3,
+        "gd": "+1",
+        "points": 9,
+        "zone": null
+      },
+      {
+        "rank": 15,
+        "teamId": "BRU",
+        "played": 6,
+        "won": 3,
+        "drawn": 0,
+        "lost": 3,
+        "gd": "0",
+        "points": 9,
+        "zone": null
+      },
+      {
+        "rank": 16,
+        "teamId": "VIL",
+        "played": 6,
+        "won": 3,
+        "drawn": 0,
+        "lost": 3,
+        "gd": "-3",
+        "points": 9,
+        "zone": null
+      },
+      {
+        "rank": 17,
+        "teamId": "FEN",
+        "played": 6,
+        "won": 2,
+        "drawn": 3,
+        "lost": 1,
+        "gd": "-4",
+        "points": 9,
+        "zone": null
+      },
+      {
+        "rank": 18,
+        "teamId": "BAY",
+        "played": 6,
+        "won": 2,
+        "drawn": 2,
+        "lost": 2,
+        "gd": "+4",
+        "points": 8,
+        "zone": null
+      },
+      {
+        "rank": 19,
+        "teamId": "ATM",
+        "played": 6,
+        "won": 2,
+        "drawn": 2,
+        "lost": 2,
+        "gd": "+1",
+        "points": 8,
+        "zone": null
+      },
+      {
+        "rank": 20,
+        "teamId": "MUN",
+        "played": 6,
+        "won": 2,
+        "drawn": 2,
+        "lost": 2,
+        "gd": "0",
+        "points": 8,
+        "zone": null
+      },
+      {
+        "rank": 21,
+        "teamId": "SHD",
+        "played": 6,
+        "won": 2,
+        "drawn": 1,
+        "lost": 3,
+        "gd": "+2",
+        "points": 7,
+        "zone": null
+      },
+      {
+        "rank": 22,
+        "teamId": "VFB",
+        "played": 6,
+        "won": 2,
+        "drawn": 1,
+        "lost": 3,
+        "gd": "0",
+        "points": 7,
+        "zone": null
+      },
+      {
+        "rank": 22,
+        "teamId": "LIN",
+        "played": 6,
+        "won": 2,
+        "drawn": 1,
+        "lost": 3,
+        "gd": "0",
+        "points": 7,
+        "zone": null
+      },
+      {
+        "rank": 24,
+        "teamId": "VIK",
+        "played": 6,
+        "won": 2,
+        "drawn": 1,
+        "lost": 3,
+        "gd": "-2",
+        "points": 7,
+        "zone": null
+      },
+      {
+        "rank": 25,
+        "teamId": "RBL",
+        "played": 6,
+        "won": 2,
+        "drawn": 1,
+        "lost": 3,
+        "gd": "-4",
+        "points": 7,
+        "zone": null
+      },
+      {
+        "rank": 25,
+        "teamId": "NAP",
+        "played": 6,
+        "won": 2,
+        "drawn": 1,
+        "lost": 3,
+        "gd": "-4",
+        "points": 7,
+        "zone": null
+      },
+      {
+        "rank": 25,
+        "teamId": "LIL",
+        "played": 6,
+        "won": 2,
+        "drawn": 1,
+        "lost": 3,
+        "gd": "-4",
+        "points": 7,
+        "zone": null
+      },
+      {
+        "rank": 28,
+        "teamId": "FK",
+        "played": 6,
+        "won": 2,
+        "drawn": 1,
+        "lost": 3,
+        "gd": "-8",
+        "points": 7,
+        "zone": null
+      },
+      {
+        "rank": 29,
+        "teamId": "ROM",
+        "played": 6,
+        "won": 1,
+        "drawn": 3,
+        "lost": 2,
+        "gd": "+2",
+        "points": 6,
+        "zone": null
+      },
+      {
+        "rank": 30,
+        "teamId": "RCL",
+        "played": 6,
+        "won": 2,
+        "drawn": 0,
+        "lost": 4,
+        "gd": "-10",
+        "points": 6,
+        "zone": null
+      },
+      {
+        "rank": 31,
+        "teamId": "PSV",
+        "played": 6,
+        "won": 1,
+        "drawn": 2,
+        "lost": 3,
+        "gd": "-5",
+        "points": 5,
+        "zone": null
+      },
+      {
+        "rank": 32,
+        "teamId": "SLP",
+        "played": 6,
+        "won": 1,
+        "drawn": 1,
+        "lost": 4,
+        "gd": "-3",
+        "points": 4,
+        "zone": null
+      },
+      {
+        "rank": 33,
+        "teamId": "AEK",
+        "played": 6,
+        "won": 1,
+        "drawn": 1,
+        "lost": 4,
+        "gd": "-7",
+        "points": 4,
+        "zone": null
+      },
+      {
+        "rank": 34,
+        "teamId": "FEY",
+        "played": 6,
+        "won": 1,
+        "drawn": 0,
+        "lost": 5,
+        "gd": "-9",
+        "points": 3,
+        "zone": null
+      },
+      {
+        "rank": 35,
+        "teamId": "UNK",
+        "played": 6,
+        "won": 1,
+        "drawn": 0,
+        "lost": 5,
+        "gd": "-11",
+        "points": 3,
+        "zone": null
+      },
+      {
+        "rank": 36,
+        "teamId": "SBA",
+        "played": 6,
+        "won": 0,
+        "drawn": 0,
+        "lost": 6,
+        "gd": "-21",
+        "points": 0,
+        "zone": null
+      }
+    ]
   }
 }
