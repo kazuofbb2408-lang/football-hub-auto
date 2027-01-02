@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T06:48:59.764Z",
+  "updatedAt": "2027-01-02T12:40:45.334Z",
   "matches": [
     {
       "id": "gh_PL_560901",
@@ -1217,6 +1217,17 @@
       },
       {
         "rank": 2,
+        "teamId": "BHA",
+        "played": 19,
+        "won": 10,
+        "drawn": 5,
+        "lost": 4,
+        "gd": "+25",
+        "points": 35,
+        "zone": "CL"
+      },
+      {
+        "rank": 3,
         "teamId": "MCI",
         "played": 18,
         "won": 10,
@@ -1224,17 +1235,6 @@
         "lost": 3,
         "gd": "+12",
         "points": 35,
-        "zone": "CL"
-      },
-      {
-        "rank": 3,
-        "teamId": "BHA",
-        "played": 18,
-        "won": 10,
-        "drawn": 4,
-        "lost": 4,
-        "gd": "+25",
-        "points": 34,
         "zone": "CL"
       },
       {
@@ -1361,12 +1361,12 @@
       {
         "rank": 15,
         "teamId": "MUN",
-        "played": 18,
+        "played": 19,
         "won": 4,
-        "drawn": 5,
+        "drawn": 6,
         "lost": 9,
         "gd": "-10",
-        "points": 17,
+        "points": 18,
         "zone": null
       },
       {
