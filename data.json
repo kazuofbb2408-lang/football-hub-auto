@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T18:42:35.273Z",
+  "updatedAt": "2027-01-02T00:50:50.258Z",
   "matches": [
     {
       "id": "gh_PL_560901",
@@ -1239,6 +1239,17 @@
       },
       {
         "rank": 4,
+        "teamId": "LEE",
+        "played": 19,
+        "won": 9,
+        "drawn": 6,
+        "lost": 4,
+        "gd": "+15",
+        "points": 33,
+        "zone": "CL"
+      },
+      {
+        "rank": 5,
         "teamId": "LIV",
         "played": 18,
         "won": 9,
@@ -1246,17 +1257,6 @@
         "lost": 3,
         "gd": "+10",
         "points": 33,
-        "zone": "CL"
-      },
-      {
-        "rank": 5,
-        "teamId": "LEE",
-        "played": 18,
-        "won": 8,
-        "drawn": 6,
-        "lost": 4,
-        "gd": "+13",
-        "points": 30,
         "zone": null
       },
       {
@@ -1350,11 +1350,11 @@
       {
         "rank": 14,
         "teamId": "EVE",
-        "played": 18,
+        "played": 19,
         "won": 4,
         "drawn": 7,
-        "lost": 7,
-        "gd": "-7",
+        "lost": 8,
+        "gd": "-9",
         "points": 19,
         "zone": null
       },
@@ -2024,7 +2024,7 @@
       },
       {
         "rank": 35,
-        "teamId": "UNK",
+        "teamId": "SAB",
         "played": 6,
         "won": 1,
         "drawn": 0,
